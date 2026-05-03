@@ -1,0 +1,13 @@
+{
+  "name": "smart-note-manager",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "backend": "cd backend && node server.js",
+    "frontend": "cd frontend && npx serve .",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

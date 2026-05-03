@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Smart Note Manager • Your AI Note Brain</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Smart Note Manager — Capture, connect and remember smarter with AI-powered notes, voice recording, PDF summaries and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       APP SHELL
+  ============================================================ -->
+  <div class="app-shell">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar glass" id="sidebar">
+
+      <!-- Brand -->
+      <div class="sidebar-brand">
+        <div class="logo">SN</div>
+        <div class="brand-text">
+          <div class="headline">Smart Note</div>
+          <div class="sub">Your AI Note Brain</div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="nav" role="navigation">
+        <div class="nav-section-label">Main</div>
+        <button class="nav-item active" data-view="home" id="nav-home">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" data-view="dashboard" id="nav-dashboard">
+          <span class="nav-icon">📓</span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="graph" id="nav-graph">
+          <span class="nav-icon">🕸️</span>
+          <span class="nav-label">Graph View</span>
+        </button>
+
+        <div class="nav-section-label" style="margin-top:8px">Account</div>
+        <button class="nav-item" data-view="profile" id="nav-profile">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Profile</span>
+        </button>
+        <button class="nav-item" data-view="settings" id="nav-settings">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <!-- Bottom user section -->
+      <div class="sidebar-bottom">
+        <div class="sidebar-user" id="sidebarUser" style="display:none">
+          <div class="avatar" id="sidebarAvatar">U</div>
+          <div class="sidebar-user-info">
+            <div class="name" id="sidebarName">User</div>
+            <div class="role">Member</div>
+          </div>
+        </div>
+        <div class="sidebar-version">v2.0 • Smart Note Manager</div>
+      </div>
+    </aside>
+
+    <!-- ========== MAIN AREA ========== -->
+    <div class="main-area">
+
+      <!-- ===== TOPBAR ===== -->
+      <header class="topbar glass">
+        <!-- Global search -->
+        <div class="topbar-search" id="globalSearchWrap">
+          <span class="topbar-search-icon">🔍</span>
+          <input type="text" id="globalSearch" placeholder="Search notes, categories..." autocomplete="off" />
+        </div>
+
+        <div class="topbar-right">
+          <!-- PDF Upload -->
+          <button id="uploadPDF" class="btn sm">
+            <span>📄</span> Upload PDF
+          </button>
+          <input type="file" id="pdfInput" accept="application/pdf" style="display:none" />
+
+          <!-- Dark mode toggle -->
+          <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+
+          <!-- Auth area -->
+          <div id="authArea"></div>
+        </div>
+      </header>
+
+      <!-- ===== MAIN CONTENT ===== -->
+      <main class="content" id="mainContent">
+
+        <!-- =================== VIEW: HOME / LANDING =================== -->
+        <section id="view-home" class="view active">
+          <div class="landing">
+
+            <!-- HERO -->
+            <section class="hero glass">
+              <div class="hero-text">
+                <div class="pill-badge">✨ Smart Notes, Done Right</div>
+                <h1>Stop losing ideas.<br><span class="gradient-text">Start connecting them.</span></h1>
+                <p>Smart Note Manager brings AI to your notes — auto-summarize, voice recording, PDF intelligence, and a beautiful workspace to keep your second brain organized.</p>
+
+                <div class="hero-actions">
+                  <button id="heroStartBtn" class="btn primary">🚀 Start for Free</button>
+                  <button id="heroDemoBtn" class="btn outline">View Dashboard →</button>
+                </div>
+
+                <div class="hero-badges">
+                  <div class="hero-badge">⚡ Instant save</div>
+                  <div class="hero-badge">🔍 AI search</div>
+                  <div class="hero-badge">🎙️ Voice notes</div>
+                  <div class="hero-badge">☁️ Cloud sync</div>
+                </div>
+              </div>
+
+              <!-- Preview card -->
+              <div class="hero-preview glass">
+                <div class="preview-bar">
+                  <span class="dot rd"></span>
+                  <span class="dot yl"></span>
+                  <span class="dot gn"></span>
+                  <span class="preview-title-bar">Today's Notes</span>
+                </div>
+                <div class="preview-body">
+                  <div class="preview-note">
+                    <div class="pn-tag"><span class="chip Study">Study</span></div>
+                    <div class="pn-title">Operating System – Deadlock Summary</div>
+                    <div class="pn-body">Conditions: mutual exclusion, hold &amp; wait, no preemption, circular wait...</div>
+                  </div>
+                  <div class="preview-note">
+                    <div class="pn-tag"><span class="chip Work">Work</span></div>
+                    <div class="pn-title">Smart Note Manager – Feature Roadmap</div>
+                    <div class="pn-body">AI summarize, voice notes, PDF superpowers, graph view...</div>
+                  </div>
+                  <div class="preview-note">
+                    <div class="pn-tag"><span class="chip Personal">Personal</span></div>
+                    <div class="pn-title">Books I want to read in 2025</div>
+                    <div class="pn-body">Atomic Habits, Deep Work, The Alchemist...</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- PROBLEMS / PITCH -->
+            <section class="section glass split">
+              <div>
+                <h2 class="section-heading">Notes are easy.<br><span class="gradient-text">Finding them is not.</span></h2>
+                <ul class="bullets">
+                  <li>🗂️ Notes buried in random folders</li>
+                  <li>🧠 "I know I wrote this somewhere…"</li>
+                  <li>📚 Too long to re-read before exams</li>
+                  <li>🤯 No single organized place for everything</li>
+                </ul>
+              </div>
+              <div>
+                <h3 style="font-size:17px;font-weight:700;margin-bottom:10px">Smart Note solves this.</h3>
+                <p style="color:var(--muted);font-size:14px;line-height:1.7">One clean AI-powered dashboard where your ideas connect automatically. Write less, understand more.</p>
+                <br />
+                <button id="landingSignup" class="btn primary">Get Started Free →</button>
+              </div>
+            </section>
+
+            <!-- FEATURES GRID -->
+            <section class="section glass">
+              <h2 class="section-heading">Why it feels smarter than a normal notepad</h2>
+              <div class="features-grid">
+                <div class="feature-card glass">
+                  <div class="feature-icon">🤖</div>
+                  <h3>AI Summarize</h3>
+                  <p>One click — get the key ideas from any note or PDF.</p>
+                </div>
+                <div class="feature-card glass">
+                  <div class="feature-icon">🎙️</div>
+                  <h3>Voice Notes</h3>
+                  <p>Speak naturally, get text. Record anywhere, anytime.</p>
+                </div>
+                <div class="feature-card glass">
+                  <div class="feature-icon">📄</div>
+                  <h3>PDF Intelligence</h3>
+                  <p>Drag, drop, and instantly extract summaries + flashcards.</p>
+                </div>
+                <div class="feature-card glass">
+                  <div class="feature-icon">🔗</div>
+                  <h3>Smart Linking</h3>
+                  <p>Auto-discovers related notes and builds a knowledge graph.</p>
+                </div>
+                <div class="feature-card glass">
+                  <div class="feature-icon">🌙</div>
+                  <h3>Dark Mode</h3>
+                  <p>Beautiful glass UI in both themes. Your eyes will thank you.</p>
+                </div>
+                <div class="feature-card glass">
+                  <div class="feature-icon">🔍</div>
+                  <h3>Instant Search</h3>
+                  <p>Filter by keyword, category, or date — as you type.</p>
+                </div>
+                <div class="feature-card glass">
+                  <div class="feature-icon">✍️</div>
+                  <h3>AI Rewrite</h3>
+                  <p>Simplify, expand, or convert any note to bullet points.</p>
+                </div>
+                <div class="feature-card glass">
+                  <div class="feature-icon">📊</div>
+                  <h3>Activity Dashboard</h3>
+                  <p>See your notes at a glance with stats and category breakdown.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="section glass final-cta">
+              <div>
+                <h2 class="section-heading" style="margin-bottom:6px">Ready to organize your mind?</h2>
+                <p style="color:var(--muted);font-size:14px">Sign up in less than 30 seconds. Free forever.</p>
+              </div>
+              <div class="cta-actions">
+                <button id="footerStartBtn" class="btn primary">🚀 Sign up free</button>
+                <button id="footerLoginBtn" class="btn outline">Login</button>
+              </div>
+            </section>
+
+          </div>
+        </section>
+
+
+        <!-- =================== VIEW: DASHBOARD =================== -->
+        <section id="view-dashboard" class="view">
+
+          <!-- Header -->
+          <div class="dashboard-header">
+            <div>
+              <h2>Good day! 👋 <span id="dashGreetName" style="color:var(--accent)"></span></h2>
+              <div class="sub" id="dashDate"></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="categoryFilter" class="input sm" style="width:140px">
+                <option value="All">All Categories</option>
+                <option value="Personal">Personal</option>
+                <option value="Study">Study</option>
+                <option value="Work">Work</option>
+                <option value="Other">Other</option>
+              </select>
+              <button id="openNew" class="btn primary sm">+ New Note</button>
+            </div>
+          </div>
+
+          <!-- Stats row -->
+          <div class="stats-row" id="statsRow">
+            <div class="stat-card glass all">
+              <div class="stat-emoji">📓</div>
+              <div class="stat-num" id="statTotal">0</div>
+              <div class="stat-label">Total Notes</div>
+            </div>
+            <div class="stat-card glass personal">
+              <div class="stat-emoji">🧑</div>
+              <div class="stat-num" id="statPersonal">0</div>
+              <div class="stat-label">Personal</div>
+            </div>
+            <div class="stat-card glass study">
+              <div class="stat-emoji">📚</div>
+              <div class="stat-num" id="statStudy">0</div>
+              <div class="stat-label">Study</div>
+            </div>
+            <div class="stat-card glass work">
+              <div class="stat-emoji">💼</div>
+              <div class="stat-num" id="statWork">0</div>
+              <div class="stat-label">Work</div>
+            </div>
+          </div>
+
+          <!-- Main dashboard layout -->
+          <div class="dashboard-layout">
+
+            <!-- LEFT: Quick Add + Quick Actions -->
+            <div>
+              <div class="panel glass quick-add-panel" style="margin-bottom:16px">
+                <h3>⚡ Quick Add</h3>
+                <div class="input-stack">
+                  <input id="quickTitle" class="input" placeholder="Note title…" />
+                  <textarea id="quickContent" class="input" rows="3" placeholder="What's on your mind?"></textarea>
+                  <select id="quickCategory" class="input">
+                    <option value="Personal">Personal</option>
+                    <option value="Study">Study</option>
+                    <option value="Work">Work</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <div class="btn-row">
+                    <button id="quickAddBtn" class="btn primary" style="flex:1">Save Note</button>
+                    <button id="refreshBtn" class="btn ghost">🔄</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick action buttons -->
+              <div class="panel glass" style="padding:16px">
+                <div class="text-xs text-muted font-600 mb-2" style="text-transform:uppercase;letter-spacing:.06em">Quick Actions</div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <button id="qaVoice" class="btn w-full" style="justify-content:flex-start;border-radius:10px">🎙️ &nbsp;Record Voice Note</button>
+                  <button id="qaPDF"   class="btn w-full" style="justify-content:flex-start;border-radius:10px">📄 &nbsp;Upload PDF</button>
+                  <button id="qaNew"   class="btn w-full" style="justify-content:flex-start;border-radius:10px">📝 &nbsp;Create Full Note</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: Notes grid -->
+            <div>
+              <div class="notes-area-header">
+                <h3>Your Notes <span class="badge" id="countBadge">0</span></h3>
+                <div class="notes-filters">
+                  <input id="topSearch" class="input sm" placeholder="Search…" style="width:180px" />
+                </div>
+              </div>
+
+              <div id="notesContainer" class="notes-grid"></div>
+              <div id="emptyState" class="empty-state" style="display:none">
+                <div class="empty-icon">📭</div>
+                <h3>No notes yet</h3>
+                <p>Start by adding a quick note on the left, or record a voice note.</p>
+                <button id="emptyAddBtn" class="btn primary mt-2">+ Add your first note</button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- =================== VIEW: GRAPH =================== -->
+        <section id="view-graph" class="view">
+          <div style="margin-bottom:20px">
+            <h2 style="font-size:22px;font-weight:700;margin-bottom:4px">🕸️ Knowledge Graph</h2>
+            <p class="text-muted text-sm">See how your notes connect to each other.</p>
+          </div>
+          <div class="panel glass graph-view" id="graphContainer">
+            <canvas id="graphCanvas" width="800" height="400" style="width:100%;height:100%;border-radius:12px"></canvas>
+          </div>
+        </section>
+
+
+        <!-- =================== VIEW: PROFILE =================== -->
+        <section id="view-profile" class="view">
+          <div class="profile-view">
+
+            <div class="panel glass profile-hero mb-3">
+              <div class="profile-avatar-wrap">
+                <div class="avatar xl" id="profileAvatarBig">U</div>
+              </div>
+              <div class="profile-name" id="profileName">Your Name</div>
+              <div class="profile-email" id="profileEmail">email@example.com</div>
+              <div class="profile-since" id="profileJoined">Member since –</div>
+            </div>
+
+            <div class="profile-stats-row">
+              <div class="pstat glass">
+                <div class="pstat-num" id="pstatTotal" style="color:var(--accent)">0</div>
+                <div class="pstat-label">Total Notes</div>
+              </div>
+              <div class="pstat glass">
+                <div class="pstat-num" id="pstatCategories" style="color:var(--cat-work)">4</div>
+                <div class="pstat-label">Categories</div>
+              </div>
+              <div class="pstat glass">
+                <div class="pstat-num" id="pstatStreak" style="color:var(--cat-other)">🔥</div>
+                <div class="pstat-label">Active</div>
+              </div>
+            </div>
+
+            <div class="panel glass" style="padding:20px">
+              <div class="flex justify-between items-center mb-3">
+                <h3 style="font-size:14px;font-weight:700">Recent Activity</h3>
+              </div>
+              <div id="profileRecentNotes" style="display:flex;flex-direction:column;gap:8px"></div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- =================== VIEW: SETTINGS =================== -->
+        <section id="view-settings" class="view">
+          <div class="settings-view">
+
+            <div class="settings-card glass">
+              <h3>👤 Profile</h3>
+              <div class="settings-row">
+                <div class="input-group">
+                  <label class="input-label">Name</label>
+                  <input id="settingsName" class="input" placeholder="Your name" />
+                </div>
+                <div class="input-group">
+                  <label class="input-label">Email</label>
+                  <input id="settingsEmail" class="input" placeholder="Your email" />
+                </div>
+              </div>
+              <div class="input-group">
+                <label class="input-label">Avatar Initials</label>
+                <input id="settingsAvatar" class="input" placeholder="e.g. SR" maxlength="2" />
+              </div>
+              <button id="saveProfile" class="btn primary">Save Changes</button>
+            </div>
+
+            <div class="settings-card glass">
+              <h3>🔑 Password</h3>
+              <div class="input-group">
+                <label class="input-label">Current Password</label>
+                <input id="oldPass" class="input" type="password" placeholder="Current password" />
+              </div>
+              <div class="input-group">
+                <label class="input-label">New Password</label>
+                <input id="newPass" class="input" type="password" placeholder="New password" />
+              </div>
+              <button id="changePass" class="btn">Update Password</button>
+            </div>
+
+            <div class="settings-card glass">
+              <h3>🎨 Appearance</h3>
+              <div class="flex items-center justify-between" style="padding:4px 0">
+                <div>
+                  <div style="font-size:14px;font-weight:500">Dark Mode</div>
+                  <div class="text-sm text-muted">Switch to a dark color scheme</div>
+                </div>
+                <button id="settingsDarkToggle" class="btn sm">🌙 Toggle</button>
+              </div>
+            </div>
+
+            <div class="settings-card glass">
+              <h3 class="danger-text">⚠️ Danger Zone</h3>
+              <p class="text-sm text-muted mb-2">Once you delete your account, there is no going back.</p>
+              <button id="deleteAccount" class="btn danger">Delete My Account</button>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- =================== VIEW: AUTH REQUIRED =================== -->
+        <section id="view-auth-required" class="view">
+          <div class="auth-required-view">
+            <div class="auth-required-card glass">
+              <div class="lock-icon">🔐</div>
+              <h2>Login Required</h2>
+              <p>Please sign in to access your notes, profile, and settings.</p>
+              <div class="btn-row">
+                <button id="authReqLoginBtn" class="btn primary">Login</button>
+                <button id="authReqSignupBtn" class="btn outline">Sign Up</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       FAB SPEED DIAL
+  ============================================================ -->
+  <div class="fab-container" id="fabContainer">
+    <div class="fab-options" id="fabOptions">
+      <button class="fab-option" id="fabVoice"><span class="ficon">🎙️</span> Voice Note</button>
+      <button class="fab-option" id="fabPDF"><span class="ficon">📄</span> Upload PDF</button>
+      <button class="fab-option" id="fabNote"><span class="ficon">📝</span> New Note</button>
+    </div>
+    <button class="fab-main" id="fabMain" title="Quick Add">＋</button>
+  </div>
+
+
+  <!-- ============================================================
+       TOAST CONTAINER
+  ============================================================ -->
+  <div id="toastContainer"></div>
+
+
+  <!-- ============================================================
+       LOADING OVERLAY
+  ============================================================ -->
+  <div id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="loading-text" id="loadingText">Loading…</div>
+  </div>
+
+
+  <!-- ============================================================
+       MODAL: AUTH (Login / Signup)
+  ============================================================ -->
+  <div id="authModalBackdrop" class="modal-backdrop">
+    <div class="modal auth-modal glass">
+      <div class="modal-head">
+        <h3 id="authModalTitle">Welcome back</h3>
+        <button class="icon-btn" id="authModalClose">✕</button>
+      </div>
+      <p class="modal-subtitle" id="authModalSubtitle">Login to access your smart notes</p>
+
+      <div id="authNameRow" class="input-group" style="display:none">
+        <label class="input-label">Full Name</label>
+        <input id="authName" class="input" placeholder="Your name" />
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Email</label>
+        <input id="authEmail" class="input" type="email" placeholder="hello@example.com" />
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Password</label>
+        <input id="authPassword" class="input" type="password" placeholder="••••••••" />
+      </div>
+
+      <button id="authSubmitBtn" class="btn primary w-full" style="margin-top:6px">Login</button>
+      <p id="authMsg" class="text-xs mt-2"></p>
+
+      <div class="auth-divider">or</div>
+      <p class="text-xs text-muted" style="text-align:center;cursor:pointer">
+        <span id="switchToSignup">New user? <strong>Create account</strong></span>
+        <span id="switchToLogin" style="display:none">Already registered? <strong>Login</strong></span>
+      </p>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       MODAL: NOTE (Create / Edit)
+  ============================================================ -->
+  <div id="noteModalBackdrop" class="modal-backdrop">
+    <div class="modal wide glass">
+      <div class="modal-head">
+        <h3 id="noteModalTitle">Create Note</h3>
+        <button class="icon-btn" id="noteModalClose">✕</button>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Title</label>
+        <input id="modalTitle" class="input" placeholder="Give this note a title…" />
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Content</label>
+        <textarea id="modalContent" class="input" rows="6" placeholder="Write your thoughts here…"></textarea>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-bottom:10px">
+        <div class="input-group" style="flex:1;margin-bottom:0">
+          <label class="input-label">Category</label>
+          <select id="modalCategory" class="input">
+            <option value="Personal">Personal</option>
+            <option value="Study">Study</option>
+            <option value="Work">Work</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="input-group" style="flex:2;margin-bottom:0">
+          <label class="input-label">AI-Generated Tags</label>
+          <div class="tags-container" id="modalTags"></div>
+        </div>
+      </div>
+
+      <!-- AI Toolbar -->
+      <div class="ai-toolbar">
+        <span class="text-xs text-muted" style="align-self:center;margin-right:4px">🤖 AI:</span>
+        <button class="btn xs" id="aiSummarizeInline">✨ Summarize</button>
+        <button class="btn xs" id="aiSimplify">📝 Simplify</button>
+        <button class="btn xs" id="aiExpand">📖 Expand</button>
+        <button class="btn xs" id="aiBullets">• Bullet Points</button>
+        <button class="btn xs" id="aiTitle">🏷 Auto Title</button>
+        <button class="btn xs" id="aiTags">🔖 Generate Tags</button>
+      </div>
+
+      <button id="modalSave" class="btn primary w-full" style="margin-top:10px">💾 Save Note</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       MODAL: PDF UPLOAD + AI
+  ============================================================ -->
+  <div id="pdfModal" class="modal-backdrop">
+    <div class="modal xl glass">
+      <div class="modal-head">
+        <h3>📄 PDF Intelligence</h3>
+        <button class="icon-btn" id="closePdfModal">✕</button>
+      </div>
+
+      <!-- Drop zone (shown when no file selected) -->
+      <div id="pdfDropZone" class="drop-zone" style="margin-bottom:14px">
+        <div class="drop-icon">📥</div>
+        <h4>Drop your PDF here</h4>
+        <p>or <strong>click to browse</strong> files</p>
+        <input type="file" id="pdfDropInput" accept="application/pdf" style="display:none" />
+      </div>
+
+      <!-- Tabs for results (hidden until PDF processed) -->
+      <div id="pdfResults" style="display:none">
+        <div class="tabs">
+          <button class="tab active" data-tab="summary">📋 Summary</button>
+          <button class="tab" data-tab="keypoints">🔑 Key Points</button>
+          <button class="tab" data-tab="flashcards">🃏 Flashcards</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-summary">
+          <textarea id="pdfSummary" class="input" rows="8" placeholder="AI Summary will appear here…"></textarea>
+        </div>
+
+        <div class="tab-panel" id="tab-keypoints">
+          <div id="keyPointsList" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+
+        <div class="tab-panel" id="tab-flashcards">
+          <div id="flashcardsList" style="display:flex;flex-direction:column;gap:10px"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <button id="savePdfNote" class="btn primary" style="flex:1">💾 Save as Note</button>
+          <button id="pdfReset" class="btn ghost">↩ Upload Another</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       MODAL: VOICE NOTE RECORDER
+  ============================================================ -->
+  <div id="voiceModal" class="modal-backdrop">
+    <div class="modal glass" style="text-align:center">
+      <div class="modal-head" style="justify-content:flex-end">
+        <button class="icon-btn" id="closeVoiceModal">✕</button>
+      </div>
+
+      <div style="font-size:38px;margin-bottom:8px">🎙️</div>
+      <h3 style="font-size:18px;font-weight:700;margin-bottom:4px">Voice Note</h3>
+      <p class="text-sm text-muted mb-2">Speak clearly — your words will appear below</p>
+
+      <!-- Waveform animation -->
+      <div class="voice-waveform paused" id="voiceWaveform">
+        <div class="waveform-bar"></div>
+        <div class="waveform-bar"></div>
+        <div class="waveform-bar"></div>
+        <div class="waveform-bar"></div>
+        <div class="waveform-bar"></div>
+        <div class="waveform-bar"></div>
+        <div class="waveform-bar"></div>
+      </div>
+
+      <div id="voiceStatus" class="text-xs text-muted mb-2">Press Start to record</div>
+
+      <textarea id="voiceTranscript" class="input" rows="4" placeholder="Your speech will appear here in real-time…" style="text-align:left;margin-bottom:12px"></textarea>
+
+      <div style="display:flex;gap:10px;justify-content:center;margin-bottom:10px">
+        <button id="startVoice" class="btn primary">🔴 Start Recording</button>
+        <button id="stopVoice" class="btn" style="display:none">⏹ Stop</button>
+      </div>
+
+      <div style="display:flex;gap:8px">
+        <select id="voiceCategory" class="input sm" style="flex:1">
+          <option value="Personal">Personal</option>
+          <option value="Study">Study</option>
+          <option value="Work">Work</option>
+          <option value="Other">Other</option>
+        </select>
+        <button id="saveVoiceNote" class="btn primary sm">💾 Save Note</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       MODAL: AI REWRITE (shown when clicking note AI buttons)
+  ============================================================ -->
+  <div id="rewriteModal" class="modal-backdrop">
+    <div class="modal glass">
+      <div class="modal-head">
+        <h3 id="rewriteTitle">✍️ AI Rewrite</h3>
+        <button class="icon-btn" id="closeRewriteModal">✕</button>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Result</label>
+        <textarea id="rewriteResult" class="input" rows="8" readonly></textarea>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button id="copyRewrite" class="btn" style="flex:1">📋 Copy</button>
+        <button id="applyRewrite" class="btn primary" style="flex:1">✅ Apply to Note</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
